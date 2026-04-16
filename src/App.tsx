@@ -10,7 +10,7 @@ import { SignupPage } from './pages/signup';
 import { useAuth } from './hooks/useAuth';
 
 function ProtectedRoute() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) {
     return (
@@ -18,10 +18,6 @@ function ProtectedRoute() {
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
       </div>
     );
-  }
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
   }
 
   return <AppShell />;
